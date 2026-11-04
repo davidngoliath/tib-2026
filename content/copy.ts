@@ -178,9 +178,9 @@ export const copy: Record<Locale, Dict> = {
         "Everything you need to know\nabout Brave Camp — from what\ncampers can expect to how\nwe create a safe, supportive, and\nunforgettable experience.",
       scroll: "Scroll to Learn More",
       reg: {
-        title: "Brave Camp 2026 registration\nis now closed",
-        body: "Registration for the 2026 session is currently closed. Explore what campers can expect, and check back for 2027 registration details.",
-        chips: { dates: "Aug 16-23, 2026", deposit: "$40 Refundable Deposit", ages: "Ages 8-13" },
+        title: "Register now for Brave Camp 2027",
+        body: "Registration for the 2027 session is open. Explore what campers can expect, on the page below.",
+        chips: { dates: "Aug 15-22, 2027", deposit: "$40 Refundable Deposit", ages: "Ages 8-13" },
       },
       kids: {
         title: "What Kids Get\nOut of Brave Camp",
@@ -392,9 +392,9 @@ export const copy: Record<Locale, Dict> = {
         "Todo lo que necesitas saber\nsobre Brave Camp — desde lo que\nlos campistas pueden esperar hasta cómo\ncreamos una experiencia segura,\nde apoyo e inolvidable.",
       scroll: "Desplázate para saber más",
       reg: {
-        title: "La inscripción para Brave Camp 2026\nya está cerrada",
-        body: "La inscripción para la sesión 2026 está cerrada por ahora. Explora lo que les espera a los campistas y vuelve pronto para conocer los detalles de inscripción de 2027.",
-        chips: { dates: "16-23 de Ago, 2026", deposit: "Depósito Reembolsable de $40", ages: "Edades 8-13" },
+        title: "Inscríbete ahora en Brave Camp 2027",
+        body: "La inscripción para la sesión de 2027 está abierta. Explora lo que les espera a los campistas en la página que aparece a continuación.",
+        chips: { dates: "15-22 de Ago, 2027", deposit: "Depósito Reembolsable de $40", ages: "Edades 8-13" },
       },
       kids: {
         title: "Lo Que los Niños Obtienen\nde Brave Camp",

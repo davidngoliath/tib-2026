@@ -17,11 +17,13 @@ export function RegisterButton({
   variant = "register",
   className = "",
   onNavigate,
+  externalHref,
 }: {
   label: string;
   variant?: ButtonVariant;
   className?: string;
   onNavigate?: () => void;
+  externalHref?: string;
 }) {
   const [open, setOpen] = useState(false);
   const locale = useLocale() as Locale;
@@ -73,6 +75,20 @@ export function RegisterButton({
       trigger?.focus();
     };
   }, [open]);
+
+  if (externalHref) {
+    return (
+      <a
+        href={externalHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onNavigate}
+        className={cls}
+      >
+        {label}
+      </a>
+    );
+  }
 
   if (actionable) {
     if (isExternalHref(registration.registerHref)) {

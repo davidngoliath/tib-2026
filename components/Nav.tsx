@@ -1,4 +1,5 @@
 import { getCopy } from "@/content/copy";
+import { nav as siteNav } from "@/content/site";
 import { Button } from "./Button";
 import { DonateButton } from "./DonateButton";
 import { Logo } from "./Logo";
@@ -44,7 +45,10 @@ export async function Nav() {
         {/* Right cluster: Register/Donate + language toggle */}
         <div className="ml-auto flex items-center gap-[18px]">
           <div className={CAPSULE}>
-            <RegisterButton label={t.nav.register} />
+            <RegisterButton
+              label={t.nav.register}
+              externalHref={siteNav.register.href}
+            />
             <DonateButton variant="donate" label={t.nav.donate} />
           </div>
 
@@ -60,6 +64,7 @@ export async function Nav() {
         <MobileNav
           links={t.nav.links}
           registerLabel={t.nav.register}
+          registerHref={siteNav.register.href}
           rightControls={rightControls}
         />
       </div>

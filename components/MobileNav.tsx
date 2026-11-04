@@ -17,10 +17,12 @@ type NavLink = { label: string; href: string };
 export function MobileNav({
   links,
   registerLabel,
+  registerHref,
   rightControls,
 }: {
   links: NavLink[];
   registerLabel: string;
+  registerHref: string;
   rightControls: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -147,6 +149,7 @@ export function MobileNav({
             label={registerLabel}
             className={registerClasses}
             onNavigate={closeAfterNavigation}
+            externalHref={registerHref}
           />
         </nav>
       </div>

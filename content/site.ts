@@ -9,7 +9,10 @@ export const nav = {
     { label: "BraveU", href: "/braveu" }, // TODO confirm route
     { label: "BraveWear", href: "/bravewear" }, // TODO confirm route (shop?)
   ] satisfies Link[],
-  register: { label: "Register for Brave Camp", href: "#" }, // TODO registration URL
+  register: {
+    label: "Register for Brave Camp",
+    href: "https://bravecamp.campmanagement.com/p/request_for_info_m.php?action=enroll",
+  },
   donate: { label: "Donate", href: "#" }, // TODO donate URL
   // Site is bilingual — EN/ES language toggle in the nav. i18n not yet implemented.
   languages: ["EN", "ES"] as const,

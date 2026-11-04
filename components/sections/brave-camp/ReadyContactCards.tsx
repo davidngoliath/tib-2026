@@ -2,7 +2,7 @@ import { Button } from "@/components/Button";
 import { EmailButton } from "@/components/EmailButton";
 import { RegisterButton } from "@/components/RegisterButton";
 import { getCopy } from "@/content/copy";
-import { contact as siteContact } from "@/content/site";
+import { contact as siteContact, nav as siteNav } from "@/content/site";
 
 // Pinned CTA cards at the bottom of For Parents (Figma "Group 84", 669:1267):
 // an inset rounded card (≈1320×634, ~60px side margins) on the cream frame —
@@ -15,6 +15,7 @@ function CtaCard({
   title,
   body,
   cta,
+  registerHref,
 }: {
   bg: string;
   button: "darkGreen" | "darkYellow";
@@ -22,6 +23,7 @@ function CtaCard({
   title: string;
   body: string;
   cta: string;
+  registerHref?: string;
 }) {
   const isRegisterButton = href === "__register_modal__";
   const isEmailButton = href.startsWith("mailto:");
@@ -39,7 +41,11 @@ function CtaCard({
         </p>
         <div className="mt-10 lg:mt-12">
           {isRegisterButton ? (
-            <RegisterButton label={cta} variant={button} />
+            <RegisterButton
+              label={cta}
+              variant={button}
+              externalHref={registerHref}
+            />
           ) : isEmailButton ? (
             <EmailButton href={href} variant={button}>
               {cta}
@@ -66,6 +72,7 @@ export async function ReadyCard() {
       title={ready.title}
       body={ready.body}
       cta={ready.cta}
+      registerHref={siteNav.register.href}
     />
   );
 }
