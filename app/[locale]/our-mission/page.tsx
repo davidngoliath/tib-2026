@@ -7,9 +7,10 @@ import { MissionStory } from "@/components/sections/mission/MissionStory";
 import { MediaBand } from "@/components/MediaBand";
 import { MissionCollage } from "@/components/sections/mission/MissionCollage";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 import type { Video } from "@/content/types";
 import { placeholderDataUrl } from "@/lib/imagePlaceholders";
-import { createPageMetadata, resolveLocale } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, createPageMetadata, resolveLocale } from "@/lib/seo";
 
 const PAGE_SEO = {
   en: {
@@ -53,10 +54,18 @@ export default async function OurMission({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(resolveLocale(locale));
+  const currentLocale = resolveLocale(locale);
+  setRequestLocale(currentLocale);
+  const homeLabel = currentLocale === "es" ? "Inicio" : "Home";
 
   return (
     <main className="flex-1">
+      <JsonLd
+        data={buildBreadcrumbJsonLd(currentLocale, [
+          { name: homeLabel, pathname: "" },
+          { name: PAGE_SEO[currentLocale].title, pathname: "/our-mission" },
+        ])}
+      />
       {/* OUR MISSION title — pinned in place; the pink + yellow scroll over it
           and then out, revealing it again before Image 12 covers it. */}
       <MissionHero />
@@ -92,7 +101,11 @@ export default async function OurMission({
         <div className="sticky top-0 z-50 h-screen overflow-hidden">
           <Image
             src="/images/mission/img-2393.jpg"
-            alt=""
+            alt={
+              currentLocale === "es"
+                ? "Notas escritas a mano de jóvenes sobre sentirse valientes con Today, I'm Brave"
+                : "Handwritten youth notes sharing what makes them feel brave with Today, I'm Brave"
+            }
             fill
             className="object-cover"
             placeholder="blur"

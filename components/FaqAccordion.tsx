@@ -21,6 +21,7 @@ export function FaqAccordion({ items }: { items: FaqEntry[] }) {
               type="button"
               onClick={() => expandable && setOpenId(open ? null : item.id)}
               aria-expanded={expandable ? open : undefined}
+              aria-controls={expandable ? `faq-answer-${item.id}` : undefined}
               className={`relative flex min-h-[88px] w-full items-center justify-center px-14 text-center lg:min-h-[104px] lg:px-[120px] ${
                 expandable ? "" : "cursor-default"
               }`}
@@ -37,8 +38,12 @@ export function FaqAccordion({ items }: { items: FaqEntry[] }) {
                 +
               </span>
             </button>
-            {expandable && open && (
-              <p className="px-7 pb-10 text-center text-body font-medium lg:px-[120px]">
+            {expandable && (
+              <p
+                id={`faq-answer-${item.id}`}
+                hidden={!open}
+                className="px-7 pb-10 text-center text-body font-medium lg:px-[120px]"
+              >
                 {item.a}
               </p>
             )}

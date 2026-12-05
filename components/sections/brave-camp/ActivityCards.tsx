@@ -40,7 +40,7 @@ export async function ActivityCardsList() {
               <div className="relative aspect-[420/295] w-full shrink-0 overflow-hidden rounded-media lg:aspect-auto lg:h-full lg:w-[420px]">
                 <Image
                   src={activity.image}
-                  alt=""
+                  alt={text.title}
                   fill
                   className="object-cover"
                   sizes="(min-width:1024px) 420px, 100vw"

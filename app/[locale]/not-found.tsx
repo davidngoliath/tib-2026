@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { Footer } from "@/components/Footer";
 import { getCopy } from "@/content/copy";
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default async function NotFound() {
   const { notFound } = await getCopy();

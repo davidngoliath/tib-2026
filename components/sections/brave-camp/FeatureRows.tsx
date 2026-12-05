@@ -40,7 +40,7 @@ export async function FeatureRows() {
               <div className="relative aspect-[650/463] overflow-hidden rounded-card bg-ink/5 lg:aspect-auto lg:h-[463px]">
                 <Image
                   src={feature.image}
-                  alt=""
+                  alt={text.title.replace(/\n/g, " ")}
                   fill
                   className="object-cover"
                   placeholder="blur"

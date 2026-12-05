@@ -4,8 +4,9 @@ import { Container } from "@/components/Container";
 import { EyebrowTitle } from "@/components/EyebrowTitle";
 import { Footer } from "@/components/Footer";
 import { StoryCard } from "@/components/cards/StoryCard";
+import { JsonLd } from "@/components/JsonLd";
 import { stories } from "@/content/stories";
-import { createPageMetadata, resolveLocale } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, createPageMetadata, resolveLocale } from "@/lib/seo";
 
 const PAGE_SEO = {
   en: {
@@ -53,9 +54,16 @@ export default async function Page({
   const { locale } = await params;
   const currentLocale = resolveLocale(locale);
   setRequestLocale(currentLocale);
+  const homeLabel = currentLocale === "es" ? "Inicio" : "Home";
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd(currentLocale, [
+          { name: homeLabel, pathname: "" },
+          { name: PAGE_SEO[currentLocale].metadataTitle, pathname: "/brave-mentors" },
+        ])}
+      />
       <main className="-mt-[90px] flex-1 bg-brand-blue pt-[90px] lg:-mt-[119px] lg:pt-[119px]">
         <section className="flex min-h-[520px] items-center justify-center pb-12 pt-10 lg:min-h-[700px] lg:pb-16 lg:pt-0">
           <Container>

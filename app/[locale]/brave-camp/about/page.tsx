@@ -6,8 +6,14 @@ import { FeatureRows } from "@/components/sections/brave-camp/FeatureRows";
 import { ConnectBand } from "@/components/sections/brave-camp/ConnectBand";
 import { AboutCtaCards } from "@/components/sections/brave-camp/AboutCtaCards";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 import type { Video } from "@/content/types";
-import { createPageMetadata, resolveLocale } from "@/lib/seo";
+import {
+  buildBraveCampEventJsonLd,
+  buildBreadcrumbJsonLd,
+  createPageMetadata,
+  resolveLocale,
+} from "@/lib/seo";
 
 const PAGE_SEO = {
   en: {
@@ -56,10 +62,19 @@ export default async function AboutBraveCamp({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(resolveLocale(locale));
+  const currentLocale = resolveLocale(locale);
+  setRequestLocale(currentLocale);
+  const homeLabel = currentLocale === "es" ? "Inicio" : "Home";
 
   return (
     <main className="flex-1">
+      <JsonLd data={buildBraveCampEventJsonLd(currentLocale)} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd(currentLocale, [
+          { name: homeLabel, pathname: "" },
+          { name: PAGE_SEO[currentLocale].title, pathname: "/brave-camp/about" },
+        ])}
+      />
       {/* Pinned hero: tabs + intro. The video band scrolls up and covers it. */}
       <AboutHero />
 

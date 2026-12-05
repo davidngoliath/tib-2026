@@ -4,9 +4,10 @@ import { Container } from "@/components/Container";
 import { EyebrowTitle } from "@/components/EyebrowTitle";
 import { Footer } from "@/components/Footer";
 import { ActionCard } from "@/components/cards/ActionCard";
+import { JsonLd } from "@/components/JsonLd";
 import { getCopy } from "@/content/copy";
 import { actions } from "@/content/actions";
-import { createPageMetadata, resolveLocale } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, createPageMetadata, resolveLocale } from "@/lib/seo";
 
 const PAGE_SEO = {
   en: {
@@ -43,11 +44,19 @@ export default async function Page({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(resolveLocale(locale));
+  const currentLocale = resolveLocale(locale);
+  setRequestLocale(currentLocale);
   const { ourAction } = await getCopy();
+  const homeLabel = currentLocale === "es" ? "Inicio" : "Home";
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd(currentLocale, [
+          { name: homeLabel, pathname: "" },
+          { name: PAGE_SEO[currentLocale].title, pathname: "/action" },
+        ])}
+      />
       <main className="-mt-[90px] flex-1 bg-brand-yellow pt-[90px] lg:-mt-[119px] lg:pt-[119px]">
         <section className="flex min-h-[520px] items-center justify-center pb-12 pt-10 lg:min-h-[720px] lg:pb-16 lg:pt-0">
           <Container>

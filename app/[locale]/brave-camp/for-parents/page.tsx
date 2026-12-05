@@ -10,8 +10,17 @@ import { FaqHeader, FaqRows } from "@/components/sections/brave-camp/FaqSection"
 import { FaqFadeLayer } from "@/components/sections/brave-camp/FaqFadeLayer";
 import { ReadyCard, ContactCard } from "@/components/sections/brave-camp/ReadyContactCards";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { getCopy } from "@/content/copy";
+import { faqIds } from "@/content/faq";
 import type { Video } from "@/content/types";
-import { createPageMetadata, resolveLocale } from "@/lib/seo";
+import {
+  buildBraveCampEventJsonLd,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  createPageMetadata,
+  resolveLocale,
+} from "@/lib/seo";
 
 const PAGE_SEO = {
   en: {
@@ -55,10 +64,23 @@ export default async function ForParentsAndCampers({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(resolveLocale(locale));
+  const currentLocale = resolveLocale(locale);
+  setRequestLocale(currentLocale);
+  const { braveCampForParents } = await getCopy();
+  const faqItems = faqIds.map((id) => braveCampForParents.faq.items[id]);
+  const homeLabel = currentLocale === "es" ? "Inicio" : "Home";
 
   return (
     <main className="flex-1">
+      <JsonLd data={buildFaqJsonLd(faqItems)} />
+      <JsonLd data={buildBraveCampEventJsonLd(currentLocale)} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd(currentLocale, [
+          { name: homeLabel, pathname: "" },
+          { name: "Brave Camp", pathname: "/brave-camp/about" },
+          { name: PAGE_SEO[currentLocale].title, pathname: "/brave-camp/for-parents" },
+        ])}
+      />
       {/* Pinned hero: tabs + scroll cue. The pink registration card sits over
           its empty middle on load. */}
       <ForParentsHero />

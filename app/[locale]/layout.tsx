@@ -4,11 +4,21 @@ import { notFound } from "next/navigation";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { routing } from "@/i18n/routing";
-import { defaultOgImage, getAbsoluteUrl, getLocaleAlternates, getLocalizedPath, siteUrl } from "@/lib/seo";
+import { routing, type Locale } from "@/i18n/routing";
+import {
+  buildOrganizationJsonLd,
+  defaultOgImage,
+  getAbsoluteUrl,
+  getAlternateOgLocales,
+  getLocaleAlternates,
+  getLocalizedPath,
+  getOgLocale,
+  siteUrl,
+} from "@/lib/seo";
 import "../globals.css";
 import { Nav } from "@/components/Nav";
 import { ArrowKeyScroll } from "@/components/ArrowKeyScroll";
+import { JsonLd } from "@/components/JsonLd";
 
 // Helvetica Neue LT Pro — licensed webfont, self-hosted.
 const helvetica = localFont({
@@ -36,7 +46,10 @@ export async function generateMetadata({
 
   return {
     metadataBase: siteUrl,
-    title: "Today, I'm Brave",
+    title: {
+      default: "Today, I'm Brave",
+      template: "%s | Today, I'm Brave",
+    },
     description:
       "Today, I'm Brave is a global nonprofit dedicated to unlocking bravery in today's youth.",
     alternates: {
@@ -58,7 +71,8 @@ export async function generateMetadata({
         "Today, I'm Brave is a global nonprofit dedicated to unlocking bravery in today's youth.",
       url: canonical,
       siteName: "Today, I'm Brave",
-      locale: currentLocale,
+      locale: getOgLocale(currentLocale),
+      alternateLocale: getAlternateOgLocales(currentLocale),
       type: "website",
       images: [
         {
@@ -93,12 +107,14 @@ export default async function LocaleLayout({
 }) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const { locale } = await params;
-  if (!routing.locales.includes(locale as "en" | "es")) notFound();
-  setRequestLocale(locale);
+  if (!routing.locales.includes(locale as Locale)) notFound();
+  const currentLocale = locale as Locale;
+  setRequestLocale(currentLocale);
 
   return (
-    <html lang={locale} className={`${helvetica.variable} h-full antialiased`}>
+    <html lang={currentLocale} className={`${helvetica.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
+        <JsonLd data={buildOrganizationJsonLd(currentLocale)} />
         <NextIntlClientProvider>
           <ArrowKeyScroll />
           <Nav />

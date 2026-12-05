@@ -20,8 +20,12 @@ const helvetica = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Today, I'm Brave - 404",
+  title: "404 | Today, I'm Brave",
   description: "The page you are looking for could not be found.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function GlobalNotFound() {
