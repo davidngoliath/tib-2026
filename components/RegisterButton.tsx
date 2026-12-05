@@ -76,7 +76,7 @@ export function RegisterButton({
     };
   }, [open]);
 
-  if (externalHref) {
+  if (actionable && externalHref) {
     return (
       <a
         href={externalHref}

@@ -102,7 +102,7 @@ export const copy: Record<Locale, Dict> = {
       scroll: "Keep Scrolling",
     },
     braveCamp: {
-      title: "Brave Camp\nReturns\nAug. 16 - 23 2026",
+      title: "Brave Camp\nReturns\nAugust 15–22, 2027",
       body: "Brave Camp is a weeklong, customized camp experience that gets campers outside of their comfort zone, to take part in something new while making new friends, and be inspired by Mother Nature!",
       register: "Register Today",
       learnMore: "Learn More",
@@ -180,7 +180,7 @@ export const copy: Record<Locale, Dict> = {
       reg: {
         title: "Register now for Brave Camp 2027",
         body: "Registration for the 2027 session is open. Explore what campers can expect, on the page below.",
-        chips: { dates: "Aug 15-22, 2027", deposit: "$40 Refundable Deposit", ages: "Ages 8-13" },
+        chips: { dates: "August 15–22, 2027", deposit: "$40 Refundable Deposit", ages: "Ages 8-13" },
       },
       kids: {
         title: "What Kids Get\nOut of Brave Camp",
@@ -316,7 +316,7 @@ export const copy: Record<Locale, Dict> = {
       scroll: "Sigue desplazándote",
     },
     braveCamp: {
-      title: "Brave Camp\nRegresa\n16 - 23 de Ago. 2026",
+      title: "Brave Camp\nRegresa\n15–22 de agosto de 2027",
       body: "Brave Camp es una experiencia de campamento personalizada de una semana que saca a los campistas de su zona de confort, los anima a probar algo nuevo mientras hacen nuevos amigos y se inspiran en la Madre Naturaleza.",
       register: "Regístrate Hoy",
       learnMore: "Más Información",
@@ -394,7 +394,7 @@ export const copy: Record<Locale, Dict> = {
       reg: {
         title: "Inscríbete ahora en Brave Camp 2027",
         body: "La inscripción para la sesión de 2027 está abierta. Explora lo que les espera a los campistas en la página que aparece a continuación.",
-        chips: { dates: "15-22 de Ago, 2027", deposit: "Depósito Reembolsable de $40", ages: "Edades 8-13" },
+        chips: { dates: "15–22 de agosto de 2027", deposit: "Depósito Reembolsable de $40", ages: "Edades 8-13" },
       },
       kids: {
         title: "Lo Que los Niños Obtienen\nde Brave Camp",

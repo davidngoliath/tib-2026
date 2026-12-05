@@ -44,17 +44,23 @@ test.describe("launch smoke", () => {
     await expect(page.getByRole("heading", { name: "Valientes" })).toBeVisible();
   });
 
-  test("opens and closes the registration modal", async ({ page }) => {
-    await page.goto("/en");
+  test("shows the 2027 camp dates and open registration in both languages", async ({ page }) => {
+    const registrationUrl = "https://bravecamp.campmanagement.com/p/request_for_info_m.php?action=enroll";
+    const locales = [
+      { locale: "en", homeDate: "August 15–22, 2027", cardDate: "August 15–22, 2027", register: "Register Today" },
+      { locale: "es", homeDate: "15–22 de agosto de 2027", cardDate: "15–22 de agosto de 2027", register: "Regístrate Hoy" },
+    ];
 
-    await page.getByRole("button", { name: "Register for Brave Camp" }).click();
+    for (const { locale, homeDate, cardDate, register } of locales) {
+      await page.goto(`/${locale}`);
+      await expect(page.getByRole("heading", { name: new RegExp(homeDate.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) })).toBeVisible();
+      await expect(page.getByRole("link", { name: register, exact: true })).toHaveAttribute("href", registrationUrl);
 
-    const dialog = page.getByRole("dialog", { name: "Registration Closed" });
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByText(/check back for 2027 registration/i)).toBeVisible();
-
-    await dialog.getByRole("button", { name: "Close", exact: true }).click();
-    await expect(dialog).toBeHidden();
+      await page.goto(`/${locale}/brave-camp/for-parents`);
+      await expect(page.getByText(cardDate, { exact: true })).toBeVisible();
+      const registrationLinks = page.getByRole("link", { name: register, exact: true });
+      await expect(registrationLinks.first()).toHaveAttribute("href", registrationUrl);
+    }
   });
 
   test("opens and closes the donate modal", async ({ page }) => {
