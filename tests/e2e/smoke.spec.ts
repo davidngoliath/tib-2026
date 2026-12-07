@@ -76,6 +76,24 @@ test.describe("launch smoke", () => {
     await expect(dialog).toBeHidden();
   });
 
+  test("opens and closes the contact email modal", async ({ page }) => {
+    await page.goto("/en/brave-camp/for-parents");
+
+    await page.getByRole("link", { name: "Contact Us", exact: true }).click();
+
+    const dialog = page.getByRole("dialog", { name: "Contact Us" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText("bravecamp@todayimbrave.org")).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Copy Email" })).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "Open Email App" })).toHaveAttribute(
+      "href",
+      /^mailto:bravecamp@todayimbrave\.org/,
+    );
+
+    await dialog.getByRole("button", { name: "Close contact dialog" }).click();
+    await expect(dialog).toBeHidden();
+  });
+
   test("renders the branded 404 page for missing locale routes", async ({ page }) => {
     const response = await page.goto("/en/does-not-exist");
 
