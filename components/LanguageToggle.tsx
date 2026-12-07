@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { createPortal } from "react-dom";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -15,6 +15,8 @@ export function LanguageToggle() {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [loading, setLoading] = useState(false);
+  const [transitionStarted, setTransitionStarted] = useState(false);
+  const navTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // true on the client, false during SSR — the portal target (document.body)
   // only exists on the client. No effect/setState, so no cascading render.
   const mounted = useSyncExternalStore(
@@ -25,21 +27,34 @@ export function LanguageToggle() {
 
   function switchTo(loc: string) {
     if (loc === locale) return;
+    if (navTimerRef.current) clearTimeout(navTimerRef.current);
     setLoading(true);
+    setTransitionStarted(false);
     // Hold the loader briefly so it's clearly visible before the (instant)
     // static-page swap, then navigate.
-    setTimeout(() => {
+    navTimerRef.current = setTimeout(() => {
+      navTimerRef.current = null;
+      setTransitionStarted(true);
       startTransition(() => router.replace(pathname, { locale: loc }));
     }, 550);
   }
 
-  // Fade the overlay out shortly after the navigation settles.
   useEffect(() => {
-    if (!isPending && loading) {
-      const t = setTimeout(() => setLoading(false), 450);
+    return () => {
+      if (navTimerRef.current) clearTimeout(navTimerRef.current);
+    };
+  }, []);
+
+  // Fade the overlay out shortly after the navigation transition settles.
+  useEffect(() => {
+    if (transitionStarted && !isPending && loading) {
+      const t = setTimeout(() => {
+        setLoading(false);
+        setTransitionStarted(false);
+      }, 450);
       return () => clearTimeout(t);
     }
-  }, [isPending, loading]);
+  }, [transitionStarted, isPending, loading]);
 
   return (
     <>

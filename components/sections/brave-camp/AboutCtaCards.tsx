@@ -22,7 +22,7 @@ export async function AboutCtaCards() {
       bg: "bg-brand-blue",
       button: "darkBlue" as const,
       href: siteContact.partnershipHref,
-      cta: "Contact Us",
+      cta: common.contactUs,
     },
   ];
 

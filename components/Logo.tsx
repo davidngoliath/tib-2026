@@ -1,19 +1,21 @@
 import Image from "next/image";
+import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
 // TIB logo mark (public/images/tib-logo.svg, Figma TIB_Logos-02).
 // hoverPink: swaps to the pink variant on hover (nav only; footer is on pink).
-export function Logo({
+export async function Logo({
   className = "",
   hoverPink = false,
 }: {
   className?: string;
   hoverPink?: boolean;
 }) {
+  const locale = await getLocale();
   return (
     <Link
       href="/"
-      aria-label="Today, I'm Brave — home"
+      aria-label={locale === "es" ? "Today, I'm Brave — inicio" : "Today, I'm Brave — home"}
       className={`group relative inline-block ${className}`}
     >
       <Image

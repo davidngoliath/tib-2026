@@ -3,6 +3,7 @@ import { Button } from "@/components/Button";
 import { RegisterButton } from "@/components/RegisterButton";
 import { VideoLoop } from "@/components/VideoLoop";
 import { getCopy } from "@/content/copy";
+import { nav as siteNav } from "@/content/site";
 
 // Brave Camp registration promo (Figma 669:448). Pins centered. Exact spacing:
 // card 623px, text top-left, image bottom-right (28px insets).
@@ -20,7 +21,11 @@ export async function BraveCampPromo() {
               {braveCamp.body}
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
-              <RegisterButton label={braveCamp.register} variant="darkGreen" />
+              <RegisterButton
+                label={braveCamp.register}
+                variant="darkGreen"
+                externalHref={siteNav.register.href}
+              />
               <Button variant="darkGreen" href="/brave-camp/about">{braveCamp.learnMore}</Button>
             </div>
           </div>

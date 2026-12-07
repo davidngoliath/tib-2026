@@ -38,10 +38,16 @@ export async function Footer() {
       <p className="text-body font-bold">{footer.address}</p>
 
       <p className="text-body font-bold">
-        {t.footer.tel} <span className="underline">{footer.phone}</span>
+        {t.footer.tel}{" "}
+        <a
+          href={`tel:+1${footer.phone.replace(/\D/g, "")}`}
+          className="underline transition-opacity hover:opacity-70"
+        >
+          {footer.phone}
+        </a>
       </p>
 
-      <img src={footer.badge} alt="CSQ award" className="h-[91px] w-auto" />
+      <img src={footer.badge} alt={t.footer.csqAwardAlt} className="h-[91px] w-auto" />
 
       <p className="absolute inset-x-0 bottom-8 px-8 text-xs">{t.footer.legal}</p>
     </footer>

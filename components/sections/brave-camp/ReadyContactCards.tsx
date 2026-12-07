@@ -84,7 +84,7 @@ export async function ContactCard() {
     <CtaCard
       bg="bg-brand-yellow"
       button="darkYellow"
-      href={siteContact.href}
+      href={siteContact.braveCampHref}
       title={contact.title}
       body={contact.body}
       cta={contact.cta}

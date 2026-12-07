@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { RegisterButton } from "./RegisterButton";
 
@@ -26,6 +27,8 @@ export function MobileNav({
   rightControls: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const locale = useLocale();
+  const isEs = locale === "es";
   const overlayRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
 
@@ -92,7 +95,7 @@ export function MobileNav({
             ref={openerRef}
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Open menu"
+            aria-label={isEs ? "Abrir menú" : "Open menu"}
             aria-expanded={open}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-ink text-paper transition-colors hover:bg-brand-pink hover:text-ink"
           >
@@ -111,13 +114,19 @@ export function MobileNav({
         ref={overlayRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Menu"
+        aria-label={isEs ? "Menú" : "Menu"}
+        aria-hidden={!open}
+        inert={!open}
         className={`fixed inset-0 z-[150] flex flex-col bg-cream transition-opacity duration-300 ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
         <div className="flex items-center justify-between px-[24px] pt-[45px]">
-          <Link href="/" aria-label="Today, I'm Brave — home" onClick={closeAfterNavigation}>
+          <Link
+            href="/"
+            aria-label={isEs ? "Today, I'm Brave — inicio" : "Today, I'm Brave — home"}
+            onClick={closeAfterNavigation}
+          >
             <img
               src="/images/tib-logo.svg"
               alt="Today, I'm Brave"
@@ -127,7 +136,7 @@ export function MobileNav({
           <button
             type="button"
             onClick={() => setOpen(false)}
-            aria-label="Close menu"
+            aria-label={isEs ? "Cerrar menú" : "Close menu"}
             className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-ink text-xl font-bold leading-none text-cream transition-colors hover:bg-brand-pink hover:text-ink"
           >
             ✕

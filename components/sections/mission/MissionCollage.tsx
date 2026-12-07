@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getLocale } from "next-intl/server";
 import { VideoLoop } from "@/components/VideoLoop";
 import { placeholderDataUrl } from "@/lib/imagePlaceholders";
 
@@ -7,24 +8,83 @@ import { placeholderDataUrl } from "@/lib/imagePlaceholders";
 // render a silent loop (the still doubles as the poster).
 const PHOTOS: {
   src: string;
-  alt: string;
+  alt: { en: string; es: string };
   video?: string;
   l: number;
   t: number;
   w: number;
   h: number;
 }[] = [
-  { src: "/images/mission/05.jpg", alt: "Brave Camp youth community moment", video: "/video/mission-collage-05.mp4", l: 287, t: 0, w: 866, h: 488 },
-  { src: "/images/mission/img-6727.jpg", alt: "Today, I'm Brave youth participants smiling together", l: 764, t: 677, w: 339, h: 452 },
-  { src: "/images/mission/img-3367.jpg", alt: "Young person participating in a Today, I'm Brave program", l: 60, t: 714, w: 424, h: 752 },
-  { src: "/images/mission/cs2a3216.jpg", alt: "Campers and mentors building community at Brave Camp", l: 801, t: 1317, w: 530, h: 353 },
-  { src: "/images/mission/03.jpg", alt: "Brave Camp outdoor group activity", video: "/video/mission-collage-03.mp4", l: 283, t: 1793, w: 870, h: 489 },
-  { src: "/images/mission/img-2067.jpg", alt: "Today, I'm Brave community gathering", l: 730, t: 2474, w: 424, h: 366 },
-  { src: "/images/mission/img-1438.jpg", alt: "Youth mentorship moment with Today, I'm Brave", l: 60, t: 2753, w: 424, h: 658 },
-  { src: "/images/mission/img-4028.jpg", alt: "Today, I'm Brave campers celebrating together", l: 730, t: 3135, w: 639, h: 360 },
+  {
+    src: "/images/mission/05.jpg",
+    alt: { en: "Brave Camp youth community moment", es: "Momento comunitario juvenil en Brave Camp" },
+    video: "/video/mission-collage-05.mp4",
+    l: 287,
+    t: 0,
+    w: 866,
+    h: 488,
+  },
+  {
+    src: "/images/mission/img-6727.jpg",
+    alt: { en: "Today, I'm Brave youth participants smiling together", es: "Jóvenes participantes de Today, I'm Brave sonriendo juntos" },
+    l: 764,
+    t: 677,
+    w: 339,
+    h: 452,
+  },
+  {
+    src: "/images/mission/img-3367.jpg",
+    alt: { en: "Young person participating in a Today, I'm Brave program", es: "Joven participando en un programa de Today, I'm Brave" },
+    l: 60,
+    t: 714,
+    w: 424,
+    h: 752,
+  },
+  {
+    src: "/images/mission/cs2a3216.jpg",
+    alt: { en: "Campers and mentors building community at Brave Camp", es: "Campistas y mentores construyendo comunidad en Brave Camp" },
+    l: 801,
+    t: 1317,
+    w: 530,
+    h: 353,
+  },
+  {
+    src: "/images/mission/03.jpg",
+    alt: { en: "Brave Camp outdoor group activity", es: "Actividad grupal al aire libre en Brave Camp" },
+    video: "/video/mission-collage-03.mp4",
+    l: 283,
+    t: 1793,
+    w: 870,
+    h: 489,
+  },
+  {
+    src: "/images/mission/img-2067.jpg",
+    alt: { en: "Today, I'm Brave community gathering", es: "Encuentro comunitario de Today, I'm Brave" },
+    l: 730,
+    t: 2474,
+    w: 424,
+    h: 366,
+  },
+  {
+    src: "/images/mission/img-1438.jpg",
+    alt: { en: "Youth mentorship moment with Today, I'm Brave", es: "Momento de mentoría juvenil con Today, I'm Brave" },
+    l: 60,
+    t: 2753,
+    w: 424,
+    h: 658,
+  },
+  {
+    src: "/images/mission/img-4028.jpg",
+    alt: { en: "Today, I'm Brave campers celebrating together", es: "Campistas de Today, I'm Brave celebrando juntos" },
+    l: 730,
+    t: 3135,
+    w: 639,
+    h: 360,
+  },
 ];
 
-export function MissionCollage() {
+export async function MissionCollage() {
+  const locale = (await getLocale()) === "es" ? "es" : "en";
   return (
     <section className="overflow-hidden py-16 lg:py-[120px]">
       {/* Desktop: exact scattered collage on the 1440px reference canvas. */}
@@ -40,7 +100,7 @@ export function MissionCollage() {
             ) : (
               <Image
                 src={p.src}
-                alt={p.alt}
+                alt={p.alt[locale]}
                 fill
                 className="object-cover"
                 placeholder="blur"
@@ -65,7 +125,7 @@ export function MissionCollage() {
             ) : (
               <Image
                 src={p.src}
-                alt={p.alt}
+                alt={p.alt[locale]}
                 fill
                 className="object-cover"
                 placeholder="blur"

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Script from "next/script";
+import { useLocale } from "next-intl";
 import { BASE, VARIANTS, type ButtonVariant } from "./Button";
 
 // Donate pill that opens the Donorbox campaign in a modal (same shell as the
@@ -17,6 +18,7 @@ export function DonateButton({
   variant?: ButtonVariant;
 }) {
   const [open, setOpen] = useState(false);
+  const locale = useLocale();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -99,7 +101,7 @@ export function DonateButton({
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  aria-label="Close donation form"
+                  aria-label={locale === "es" ? "Cerrar formulario de donación" : "Close donation form"}
                   className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-ink text-lg font-bold leading-none text-cream transition-colors hover:bg-brand-pink hover:text-ink"
                 >
                   ✕

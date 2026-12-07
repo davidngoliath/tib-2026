@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { routing, type Locale } from "@/i18n/routing";
 import { contact, footer, logos, nav } from "@/content/site";
+import { registration } from "@/content/braveCamp";
 
 const FALLBACK_SITE_URL = "https://todayimbrave.org";
 const DEFAULT_OG_IMAGE_PATH = "/images/home/youth-portrait.jpg";
@@ -236,6 +237,15 @@ export function buildBraveCampEventJsonLd(locale: Locale) {
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     isAccessibleForFree: true,
+    location: {
+      "@type": "Place",
+      name: "Brave Camp",
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "NY",
+        addressCountry: "US",
+      },
+    },
     image: [getAbsoluteUrl("/images/brave-camp/brave-camp-06-poster.jpg")],
     url: getAbsoluteUrl(getLocalizedPath(locale, "/brave-camp/for-parents")),
     organizer: {
@@ -249,7 +259,9 @@ export function buildBraveCampEventJsonLd(locale: Locale) {
       url: nav.register.href,
       price: "0",
       priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
+      availability: registration.isOpen
+        ? "https://schema.org/InStock"
+        : "https://schema.org/SoldOut",
     },
   };
 }

@@ -18,7 +18,7 @@ export async function ScheduleTable() {
               key={row.day}
               className="grid grid-cols-1 gap-1 border-b border-ink/10 py-5 sm:grid-cols-[210px_1fr] sm:items-baseline lg:py-7"
             >
-              <p className="text-[clamp(1rem,4.5vw,20px)] font-bold text-brand-pink">{row.day}</p>
+              <p className="text-[clamp(1rem,4.5vw,20px)] font-bold text-[#9e1b6e]">{row.day}</p>
               <p className="text-[clamp(1rem,4.5vw,20px)]">{row.activities}</p>
             </div>
           ))}

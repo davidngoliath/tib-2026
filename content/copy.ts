@@ -73,9 +73,16 @@ type Dict = {
     home: string;
     braveCamp: string;
   };
-  common: { watchNow: string; viewAll: string; learnMore: string; coming: string; soon: string };
-  footer: { tel: string; legal: string };
-  // Keyed by the (untranslated) proper-noun field in the data arrays.
+  common: {
+    watchNow: string;
+    viewAll: string;
+    learnMore: string;
+    contactUs: string;
+    coming: string;
+    soon: string;
+  };
+  footer: { tel: string; legal: string; csqAwardAlt: string };
+  // Keyed by mentor name (storyRoles) or article href (pressBlurbs).
   storyRoles: Record<string, string>;
   pressBlurbs: Record<string, string>;
 };
@@ -129,8 +136,8 @@ export const copy: Record<Locale, Dict> = {
         "We help people build courage through\nprograms, community, and stories.",
       story: [
         "Our very first act was to send a simple but empowering message to 300 children in Sierra Leone who were left without hope or a school to go to in the wake of the Ebola crisis. What transpired after receiving our message of bravery was beyond anything we ever expected. Not only were the children uplifted by what we sent them, but the entire community was inspired. People's lives were changed and fear was replaced with strength.",
-        "The realization that we could have that kind of effect on people 7000 miles away is what then inspired us to turn our brave message into a global movement that continues to grow every day.",
-        "It's also what inspires us to continually seek out and create new initiatives and partnerships that benefit the greater good. Everything, from our 100Roofs Project which put 100 roofs back over the heads of hurricane victims in Puerto Rico, to our ongoing Brave Speaker Series and Educational Workshops, to our Serving Support Project supporting essential workers fighting COVID-19, and to the Brave stories we share from people around the world, is done with the sole purpose of helping others overcome their greatest challenges— no matter how big or small.",
+        "The realization that we could have that kind of effect on people 7,000 miles away is what then inspired us to turn our brave message into a global movement that continues to grow every day.",
+        "It's also what inspires us to continually seek out and create new initiatives and partnerships that benefit the greater good. Everything, from our 100 Roofs Project which put 100 roofs back over the heads of hurricane victims in Puerto Rico, to our ongoing Brave Speaker Series and Educational Workshops, to our Serving Support Project supporting essential workers fighting COVID-19, and to the Brave stories we share from people around the world, is done with the sole purpose of helping others overcome their greatest challenges — no matter how big or small.",
         "Because we believe that in the face of adversity, especially these days, there's an opportunity for us to band together, to cross borders, and overcome our differences so that we can make the world a better, braver place.",
       ],
     },
@@ -179,8 +186,8 @@ export const copy: Record<Locale, Dict> = {
       scroll: "Scroll to Learn More",
       reg: {
         title: "Register now for Brave Camp 2027",
-        body: "Registration for the 2027 session is open. Explore what campers can expect, on the page below.",
-        chips: { dates: "August 15–22, 2027", deposit: "$40 Refundable Deposit", ages: "Ages 8-13" },
+        body: "Registration for the 2027 session is open. Explore what campers can expect on the page below.",
+        chips: { dates: "August 15–22, 2027", deposit: "$40 Refundable Deposit", ages: "Ages 8–13" },
       },
       kids: {
         title: "What Kids Get\nOut of Brave Camp",
@@ -215,10 +222,11 @@ export const copy: Record<Locale, Dict> = {
       schedule: {
         title: "What to expect",
         rows: [
-          { day: "Day 1", activities: "Welcome Campers + Community Building" },
+          { day: "Day 1", activities: "Arrival + Welcome Campers + Community Building" },
           { day: "Days 2–3", activities: "Uniqueness of Self + Empathy" },
           { day: "Days 4–5", activities: "Confidence + Adaptability" },
-          { day: "Day 6", activities: "Commitment + Closing ceremony" },
+          { day: "Days 6–7", activities: "Commitment + Closing Ceremony" },
+          { day: "Day 8", activities: "Farewell + Departure" },
         ],
       },
       faq: {
@@ -226,7 +234,7 @@ export const copy: Record<Locale, Dict> = {
         items: {
           deposit: {
             q: "Is the $40 deposit refundable?",
-            a: "Yes, the $40 deposit will be returned after camp ends. Please allow 2-3 days for deposits to be sent.",
+            a: "Yes, the $40 deposit will be returned after camp ends. Please allow 2–3 days for deposits to be sent.",
           },
           eligible: {
             q: "Who is eligible?",
@@ -234,7 +242,7 @@ export const copy: Record<Locale, Dict> = {
           },
           bring: {
             q: "What should we bring?",
-            a: "Please see the downloadable link to the packing list for detailed information.",
+            a: "A detailed packing list is sent to families upon registration. For early questions, email bravecamp@todayimbrave.org.",
           },
           contact: {
             q: "How do I contact you?",
@@ -269,29 +277,31 @@ export const copy: Record<Locale, Dict> = {
       watchNow: "Watch Now",
       viewAll: "View All",
       learnMore: "Learn More",
+      contactUs: "Contact Us",
       coming: "COMING",
       soon: "SOON",
     },
     footer: {
       tel: "Tel",
       legal:
-        "Today, I'm Brave® is a registered 501(c)(3) nonprofit organization | Tax ID number: 81-4843811  Contributions to Today, I'm Brave are tax-deductible to the extent permitted by law. CFC #10715.",
+        "Today, I'm Brave® is a registered 501(c)(3) nonprofit organization | Tax ID number: 81-4843811. Contributions to Today, I'm Brave are tax-deductible to the extent permitted by law. CFC #10715.",
+      csqAwardAlt: "CSQ award",
     },
     storyRoles: {
-      "Ron Finley": "Gangsta Gardner",
+      "Ron Finley": "Gangsta Gardener",
       "Hannah Fraser": "Performance Artist",
       "Rosie Perez": "Actor & Activist",
       "Breana Schroeder": "Tandem Surfer",
     },
     pressBlurbs: {
-      "NBC News":
+      "https://wnyt.com/wnyt-commit-to-kids/camp-new-to-saratoga-county-teaches-bravery/":
         "Camp new to Saratoga County teaches bravery and coping skills to underserved youth.",
-      Forbes:
+      "https://www.forbes.com/sites/simonmainwaring/2021/09/13/purpose-at-work-how-today-im-brave-rallies-media-companies-to-support-bipoc-youth/":
         "Purpose at work: How Today, I'm Brave rallies advertising agencies to support BIPOC youth.",
-      "LBB Online":
-        "Camp new to Saratoga County teaches bravery and coping skills to underserved youth.",
-      "CBS News":
-        "Purpose at work: How Today, I'm Brave rallies advertising agencies to support BIPOC youth.",
+      "https://www.lbbonline.com/news/the-torch-awards-shines-a-spotlight-on-the-2017-nonprofit-partner-today-im-brave":
+        "The Torch Awards Shines a Spotlight on the 2017 Nonprofit Partner ‘Today, I’m Brave’.",
+      "https://www.cbsnews.com/newyork/news/brave-camp-harlem/?intcid=CNM-00-10abd1h":
+        "Harlem kids brave the elements at Brave Camp in Upstate New York.",
     },
   },
 
@@ -394,7 +404,7 @@ export const copy: Record<Locale, Dict> = {
       reg: {
         title: "Inscríbete ahora en Brave Camp 2027",
         body: "La inscripción para la sesión de 2027 está abierta. Explora lo que les espera a los campistas en la página que aparece a continuación.",
-        chips: { dates: "15–22 de agosto de 2027", deposit: "Depósito Reembolsable de $40", ages: "Edades 8-13" },
+        chips: { dates: "15–22 de agosto de 2027", deposit: "Depósito Reembolsable de $40", ages: "Edades 8–13" },
       },
       kids: {
         title: "Lo Que los Niños Obtienen\nde Brave Camp",
@@ -429,10 +439,11 @@ export const copy: Record<Locale, Dict> = {
       schedule: {
         title: "Qué esperar",
         rows: [
-          { day: "Día 1", activities: "Bienvenida a los campistas + Construcción de comunidad" },
+          { day: "Día 1", activities: "Llegada + Bienvenida a los campistas + Construcción de comunidad" },
           { day: "Días 2–3", activities: "Singularidad del ser + Empatía" },
           { day: "Días 4–5", activities: "Confianza + Adaptabilidad" },
-          { day: "Día 6", activities: "Compromiso + Ceremonia de clausura" },
+          { day: "Días 6–7", activities: "Compromiso + Ceremonia de clausura" },
+          { day: "Día 8", activities: "Despedida + Regreso" },
         ],
       },
       faq: {
@@ -440,7 +451,7 @@ export const copy: Record<Locale, Dict> = {
         items: {
           deposit: {
             q: "¿El depósito de $40 es reembolsable?",
-            a: "Sí, el depósito de $40 se devolverá después de que termine el campamento. Por favor, permite 2-3 días para que se envíen los depósitos.",
+            a: "Sí, el depósito de $40 se devolverá después de que termine el campamento. Por favor, permite 2–3 días para que se envíen los depósitos.",
           },
           eligible: {
             q: "¿Quién puede participar?",
@@ -448,7 +459,7 @@ export const copy: Record<Locale, Dict> = {
           },
           bring: {
             q: "¿Qué debemos llevar?",
-            a: "Consulta el enlace descargable de la lista de empaque para obtener información detallada.",
+            a: "Se envía una lista detallada de empaque a las familias al completar la inscripción. Si tienes preguntas previas, escribe a bravecamp@todayimbrave.org.",
           },
           contact: {
             q: "¿Cómo los contacto?",
@@ -483,29 +494,62 @@ export const copy: Record<Locale, Dict> = {
       watchNow: "Ver Ahora",
       viewAll: "Ver Todo",
       learnMore: "Más Información",
+      contactUs: "Contáctanos",
       coming: "PRÓXIMAMENTE",
       soon: "",
     },
     footer: {
       tel: "Tel",
       legal:
-        "Today, I'm Brave® es una organización sin fines de lucro registrada 501(c)(3) | Número de identificación fiscal: 81-4843811  Las contribuciones a Today, I'm Brave son deducibles de impuestos en la medida permitida por la ley. CFC #10715.",
+        "Today, I'm Brave® es una organización sin fines de lucro registrada 501(c)(3) | Número de identificación fiscal: 81-4843811. Las contribuciones a Today, I'm Brave son deducibles de impuestos en la medida permitida por la ley. CFC #10715.",
+      csqAwardAlt: "Premio CSQ",
     },
     storyRoles: {
       "Ron Finley": "Jardinero Gangsta",
       "Hannah Fraser": "Artista de Performance",
       "Rosie Perez": "Actriz y Activista",
       "Breana Schroeder": "Surfista en Tándem",
+      "Joshua Coombes": "Fundador de #DoSomethingForNothing, Estilista y Barbero",
+      "Tiffany Parsons": "Fundadora de Shine On Sierra Leone",
+      "JLouis Mills": "Actor",
+      "Curt Smith": "Fundador, Vocalista y Bajista, Tears for Fears",
+      "Nikia Phoenix": "Modelo, Influencer, Activista, Black Girl Beautiful",
+      "Father Greg Boyle": "Homeboy Industries",
+      "Milla Bizzotto": "Estudiante y Atleta de Carreras de Obstáculos",
+      "Marleen Verbeek": "Actriz y Modelo",
+      "Alyssa Saunders": "Estudiante de Artes, Poeta y Artista de Hip Hop",
+      "Lucy Vives": "Modelo e Influencer Social",
+      "John Pearson": "Supermodelo Masculino",
+      RSNY: "Grupo de Música Reggae",
+      "Tommy Zee": "Productor Musical",
+      "Ramy Youssef": "Comediante",
+      "Josy Paul": "Ejecutivo de Publicidad",
     },
     pressBlurbs: {
-      "NBC News":
+      "https://wnyt.com/wnyt-commit-to-kids/camp-new-to-saratoga-county-teaches-bravery/":
         "Un campamento nuevo en el condado de Saratoga enseña valentía y habilidades de afrontamiento a jóvenes desatendidos.",
-      Forbes:
+      "https://www.forbes.com/sites/simonmainwaring/2021/09/13/purpose-at-work-how-today-im-brave-rallies-media-companies-to-support-bipoc-youth/":
         "Propósito en el trabajo: cómo Today, I'm Brave moviliza a las agencias de publicidad para apoyar a la juventud BIPOC.",
-      "LBB Online":
-        "Un campamento nuevo en el condado de Saratoga enseña valentía y habilidades de afrontamiento a jóvenes desatendidos.",
-      "CBS News":
-        "Propósito en el trabajo: cómo Today, I'm Brave moviliza a las agencias de publicidad para apoyar a la juventud BIPOC.",
+      "https://www.lbbonline.com/news/the-torch-awards-shines-a-spotlight-on-the-2017-nonprofit-partner-today-im-brave":
+        "Los Torch Awards destacan a la organización sin fines de lucro asociada de 2017, «Today, I'm Brave».",
+      "https://www.cbsnews.com/newyork/news/brave-camp-harlem/?intcid=CNM-00-10abd1h":
+        "Niños de Harlem desafían los elementos en Brave Camp en el norte del estado de Nueva York.",
+      "https://adage.com/article/agency-news/david-goliath-brings-back-summer-camp-underserved-youth/2426751":
+        "David & Goliath trae de regreso el campamento de verano para jóvenes de comunidades desatendidas.",
+      "https://www.forbes.com/sites/simonmainwaring/2019/09/20/purpose-at-work-how-100roofs-built-a-new-philanthropic-model/?sh=240231d32b03":
+        "Propósito en el trabajo: cómo 100Roofs construyó un nuevo modelo filantrópico.",
+      "https://musebycl.io/musings/powerful-vision-brought-life-making-today-im-brave":
+        "Una visión poderosa hecha realidad: cómo nació «Today, I'm Brave».",
+      "https://www.youtube.com/watch?v=XzaROFLETwc":
+        "Rosie Perez y Ramon Rodriguez ayudan a recaudar fondos para Puerto Rico.",
+      "https://adage.com/creativity/work/today-im-brave-empathy-masks/2281651":
+        "La empatía es la fuerza impulsora detrás de esta iniciativa de seguridad con mascarillas.",
+      "https://www.nbclosangeles.com/news/socal-nonprofit-raises-funds-for-hurricane-maria-victims-in-puerto-rico/157398/":
+        "Organización sin fines de lucro del sur de California recauda fondos para las víctimas del huracán María en Puerto Rico.",
+      "https://csq.com/2018/12/2018-philanthropy-100-la-and-ny-philanthropies-you-should-know/#.XnlJhdNKh26":
+        "Philanthropy 100: organizaciones filantrópicas de Los Ángeles y Nueva York que debes conocer.",
+      "https://www.hollywoodreporter.com/lifestyle/lifestyle-news/rosie-perez-ramon-rodriguez-host-fundraiser-hurricane-maria-victims-1146131/":
+        "Rosie Perez y Ramon Rodriguez organizan una recaudación de fondos para las víctimas del huracán María.",
     },
   },
 };

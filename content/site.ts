@@ -23,6 +23,9 @@ export const contact = {
   href: "mailto:support@todayimbrave.org?subject=Contact%20from%20todayimbrave.org",
   partnershipHref:
     "mailto:support@todayimbrave.org?subject=Contact%20from%20todayimbrave.org%20-%20partnership%20inquiry",
+  braveCampEmail: "bravecamp@todayimbrave.org",
+  braveCampHref:
+    "mailto:bravecamp@todayimbrave.org?subject=Brave%20Camp%20inquiry%20from%20todayimbrave.org",
 } as const;
 
 export type SocialLink = {

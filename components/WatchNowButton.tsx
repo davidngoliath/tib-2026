@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLocale } from "next-intl";
 import { BASE, VARIANTS, type ButtonVariant } from "./Button";
 import type { Video } from "@/content/types";
 
@@ -24,6 +25,7 @@ export function WatchNowButton({
   variant?: ButtonVariant;
 }) {
   const [open, setOpen] = useState(false);
+  const locale = useLocale();
   const playable = video.type === "embed" && video.id.length > 0;
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -111,7 +113,7 @@ export function WatchNowButton({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Close video"
+                aria-label={locale === "es" ? "Cerrar video" : "Close video"}
                 className="absolute -top-11 right-0 text-3xl font-bold leading-none text-paper transition-opacity hover:opacity-70"
               >
                 ✕

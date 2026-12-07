@@ -43,6 +43,10 @@ export async function generateMetadata({
     : routing.defaultLocale;
   const localizedPath = getLocalizedPath(currentLocale);
   const canonical = getAbsoluteUrl(localizedPath);
+  const defaultDescription =
+    currentLocale === "es"
+      ? "Today, I'm Brave es una organización sin fines de lucro global dedicada a despertar la valentía en la juventud de hoy."
+      : "Today, I'm Brave is a global nonprofit dedicated to unlocking bravery in today's youth.";
 
   return {
     metadataBase: siteUrl,
@@ -50,8 +54,7 @@ export async function generateMetadata({
       default: "Today, I'm Brave",
       template: "%s | Today, I'm Brave",
     },
-    description:
-      "Today, I'm Brave is a global nonprofit dedicated to unlocking bravery in today's youth.",
+    description: defaultDescription,
     alternates: {
       canonical,
       languages: getLocaleAlternates(),
@@ -67,8 +70,7 @@ export async function generateMetadata({
       : undefined,
     openGraph: {
       title: "Today, I'm Brave",
-      description:
-        "Today, I'm Brave is a global nonprofit dedicated to unlocking bravery in today's youth.",
+      description: defaultDescription,
       url: canonical,
       siteName: "Today, I'm Brave",
       locale: getOgLocale(currentLocale),
@@ -87,8 +89,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: "Today, I'm Brave",
-      description:
-        "Today, I'm Brave is a global nonprofit dedicated to unlocking bravery in today's youth.",
+      description: defaultDescription,
       images: [getAbsoluteUrl(defaultOgImage.path)],
     },
   };

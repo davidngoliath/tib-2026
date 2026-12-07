@@ -52,7 +52,7 @@ export const actions: ActionItem[] = [
     featured: true,
   },
   {
-    title: "Champion Boxers Inspire Their Alma",
+    title: "Champion Boxers Inspire Their Alma Mater",
     image: "/images/action/champion-boxers-inspire-their-alma.jpg",
     video: { type: "embed", provider: "youtube", id: "-tOAg5c8dqA" },
   },

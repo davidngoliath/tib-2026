@@ -14,7 +14,7 @@ export type Story = {
 export const stories: Story[] = [
   {
     name: "Ron Finley",
-    role: "Gangsta Gardner",
+    role: "Gangsta Gardener",
     color: "yellow",
     image: "/images/stories/ron-finley.jpg",
     video: { type: "embed", provider: "youtube", id: "CrdHqAIMYGA" },
@@ -53,13 +53,13 @@ export const stories: Story[] = [
   },
   {
     name: "Tiffany Parsons",
-    role: "Founder of Shine on Sierra Leone",
+    role: "Founder of Shine On Sierra Leone",
     color: "pink",
     image: "/images/stories/tiffany-parsons.jpg",
     video: { type: "embed", provider: "youtube", id: "JD0d-PRsCk8" },
   },
   {
-    name: "Jlouis Mills",
+    name: "JLouis Mills",
     role: "Actor",
     color: "green",
     image: "/images/stories/jlouis-mills.jpg",
@@ -67,7 +67,7 @@ export const stories: Story[] = [
   },
   {
     name: "Curt Smith",
-    role: "Founder, Vocalist, Bass Guitarist, Tears for Fear",
+    role: "Founder, Vocalist, Bass Guitarist, Tears for Fears",
     color: "blue",
     image: "/images/stories/curt-smith.jpg",
     video: { type: "embed", provider: "youtube", id: "fo7L2vlHU6g" },
@@ -87,8 +87,8 @@ export const stories: Story[] = [
     video: { type: "embed", provider: "youtube", id: "I3scrRRciso" },
   },
   {
-    name: "Milla Bizotto",
-    role: "Student & Optical Course Athlete",
+    name: "Milla Bizzotto",
+    role: "Student & Obstacle Course Athlete",
     color: "green",
     image: "/images/stories/milla-bizotto.jpg",
     video: { type: "embed", provider: "youtube", id: "dcsk1meh77w" },
@@ -136,7 +136,7 @@ export const stories: Story[] = [
     video: { type: "embed", provider: "youtube", id: "lPXcoSPC8FI" },
   },
   {
-    name: "Ramsey Yousef",
+    name: "Ramy Youssef",
     role: "Comedian",
     color: "pink",
     image: "/images/stories/ramsey-yousef.jpg",

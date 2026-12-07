@@ -96,9 +96,9 @@ test.describe("mobile smoke", () => {
     const dialog = page.getByRole("dialog", { name: "Menu" });
     await expect(dialog).toBeVisible();
 
-    await dialog.getByRole("link", { name: "Brave Camp" }).click();
+    await dialog.getByRole("link", { name: "Brave Camp", exact: true }).click();
 
     await expect(page).toHaveURL(/\/en\/brave-camp\/about$/);
-    await expect(dialog).toHaveClass(/pointer-events-none opacity-0/);
+    await expect(dialog).toBeHidden();
   });
 });

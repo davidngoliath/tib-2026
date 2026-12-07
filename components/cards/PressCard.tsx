@@ -12,7 +12,7 @@ export async function PressCard({
   headingLevel?: "h2" | "h3";
 }) {
   const { pressBlurbs, common } = await getCopy();
-  const blurb = pressBlurbs[item.outlet] ?? item.blurb;
+  const blurb = pressBlurbs[item.href] ?? item.blurb;
   const HeadingTag = headingLevel;
   return (
     <article className="flex flex-col rounded-card bg-cream p-6 text-ink">
