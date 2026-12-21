@@ -1,8 +1,9 @@
 # Today, I'm Brave — Website
 
-Marketing site for the nonprofit **Today, I'm Brave**, rebuilt from Figma
-("20260601 - Production Ready"). Desktop-first, bilingual (EN/ES), with a
-scroll-driven "sticky-stack" experience.
+Marketing and Brave Camp site for the nonprofit **Today, I'm Brave**
+(https://todayimbrave.org), built from Figma ("20260601 - Production Ready").
+Responsive (desktop, tablet, mobile), bilingual (EN/ES), with a scroll-driven
+"sticky-stack" experience. Live on Vercel.
 
 ## Getting started
 
@@ -16,6 +17,11 @@ npm run dev        # dev server → http://localhost:3000 (redirects to /en)
 ### Environment
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID` — production GA4 measurement ID (`G-P0M4ZMVE47` for this site)
 - `GOOGLE_SITE_VERIFICATION` — optional Google Search Console URL-prefix verification token
+- `NEXT_PUBLIC_SITE_URL` — optional canonical origin for metadata, sitemap and OG
+  URLs. Falls back to `VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`, then
+  `https://todayimbrave.org` (see `lib/seo.ts`)
+
+GA4 only loads when `NODE_ENV=production` and the measurement ID is set.
 
 ### Scripts
 | Command | Purpose |
@@ -24,6 +30,8 @@ npm run dev        # dev server → http://localhost:3000 (redirects to /en)
 | `npm run build` | Production build (statically prerenders /en and /es) |
 | `npm start` | Serve the production build (after `npm run build`) |
 | `npm run lint` | ESLint |
+| `npm run test:e2e` | Playwright smoke tests (builds and serves on port 3210) |
+| `npm run test:e2e:headed` | Same, with a visible browser |
 
 ## Stack
 - **Next.js 16** (App Router, Turbopack) · **React 19** · **TypeScript**
@@ -33,15 +41,26 @@ npm run dev        # dev server → http://localhost:3000 (redirects to /en)
 
 ## Routes / i18n
 - Locale is always in the URL: **`/en`** (default) and **`/es`**.
-- `proxy.ts` (Next 16's middleware) redirects `/` → `/en` and detects locale.
-- **Built pages** (each statically prerendered for both locales):
+- `proxy.ts` (Next 16's middleware) redirects `/` → `/en`, handles locale
+  prefixes and detects the preferred locale.
+- **Built pages** (statically prerendered for both locales):
   - `/[locale]` — Home
   - `/[locale]/our-mission`
+  - `/[locale]/action`
+  - `/[locale]/press`
   - `/[locale]/brave-camp/about`
   - `/[locale]/brave-camp/for-parents`
-- Spec'd but not yet built: Action, Stories, Press, BraveU, BraveWear — see
-  `page-sections.md`. Their nav links currently 404 (no styled not-found yet).
-- The EN/ES nav toggle switches locale on the **current** page and shows a brief
+  - `/[locale]/brave-mentors`
+- **Coming-soon stubs** (`ComingSoon` component): `/braveu`, `/bravewear`,
+  `/brave-camp/partners`.
+- **Redirect:** `/[locale]/stories` permanently redirects to `/brave-mentors`.
+- **Not found:** branded 404 at `app/[locale]/not-found.tsx` plus
+  `app/global-not-found.tsx` for unmatched locales (`experimental.globalNotFound`).
+- **SEO:** `app/sitemap.ts` and `app/robots.ts`; `lib/seo.ts` holds page metadata
+  helpers, hreflang alternates, OG image mapping and JSON-LD builders
+  (Organization, Breadcrumb, FAQ, Brave Camp Event). Indexable paths are listed in
+  `indexablePaths`. Per-page share images are documented in `og-share-images.md`.
+- The EN/ES toggle switches locale on the **current** page and shows a brief
   centered loader during the swap.
 - The two Brave Camp pages share a sub-nav (`BraveCampTabs`) pinned at the same
   spot on both, so it doesn't jump when navigating between them.
@@ -50,20 +69,24 @@ npm run dev        # dev server → http://localhost:3000 (redirects to /en)
 ```
 app/
   [locale]/
-    layout.tsx        # root layout: <html lang>, font, Nav, NextIntlClientProvider
+    layout.tsx        # root layout: <html lang>, font, Nav, JSON-LD, GA4, NextIntlClientProvider
     page.tsx          # Home — the scroll-stack
-    our-mission/page.tsx
-    brave-camp/
-      about/page.tsx
-      for-parents/page.tsx
+    our-mission/  action/  press/  brave-mentors/
+    brave-camp/{about,for-parents,partners}/
+    braveu/  bravewear/   # coming-soon stubs
+    stories/          # permanent redirect → brave-mentors
+    not-found.tsx
+  global-not-found.tsx
+  sitemap.ts  robots.ts
   globals.css         # Tailwind import + @theme tokens + scroll-driven keyframes
 components/
-  Nav, Footer, Button, Logo, Container, EyebrowTitle, MediaBand, VideoLoop,
-  FeatureImage, HeroHighlight, WatchNowButton, LanguageToggle, DonateButton,
-  BraveCampTabs, FaqAccordion
+  Nav, MobileNav, Footer, Button, Logo, Container, EyebrowTitle, MediaBand,
+  VideoLoop, FeatureImage, HeroHighlight, WatchNowButton, LanguageToggle,
+  DonateButton, RegisterButton, EmailButton, BraveCampTabs, FaqAccordion,
+  ArrowKeyScroll, ComingSoon, JsonLd
   cards/              # ActionCard, StoryCard, PressCard, PartnerLogo
-  sections/           # Home sections (Hero, OurAction*, TheirStories*, Press*, Partners*, CtaBand, BraveCampPromo)
-  sections/mission/   # Mission sections (Hero, Statement, Story, Collage)
+  sections/           # Home sections (HomeHero, OurAction*, TheirStories*, Press*, Partner*, CtaBand, BraveCampPromo)
+  sections/mission/   # MissionHero, MissionStatement, MissionStory, MissionCollage
   sections/brave-camp/ # About: AboutHero, FeatureRows, ConnectBand, AboutCtaCards
                        # For-Parents: ForParentsHero, RegistrationCard, KidsBenefits,
                        #   ActivityCards, ScheduleTable, FaqSection, FaqFadeLayer,
@@ -75,11 +98,16 @@ i18n/
   routing.ts          # locales: ['en','es'], default 'en'
   request.ts          # next-intl request config (messages empty; strings come from copy.ts)
   navigation.ts       # locale-aware <Link>, useRouter, usePathname
+lib/
+  seo.ts              # site URL, metadata, hreflang, OG images, JSON-LD builders
+  imagePlaceholders.ts
+tests/e2e/smoke.spec.ts  # Playwright launch + mobile smoke tests
 proxy.ts              # next-intl middleware
+next.config.ts        # security headers + Content-Security-Policy
 public/
   fonts/              # Helvetica Neue LT Pro (.woff2, self-hosted)
   images/             # home/, action/, stories/, press/, partners/, mission/, about/,
-                      #   for-parents/, brave-camp/, footer/, ...
+                      #   for-parents/, brave-camp/, activities/, footer/, ...
   video/              # looping media-band + collage MP4s (resized for web)
 ```
 
@@ -121,21 +149,51 @@ fade (`FaqFadeLayer.tsx`), a small scroll listener that fades the FAQ out as the
   the loop starts playing (site-wide).
 - **"Watch Now"** (`WatchNowButton.tsx`) opens a fullscreen modal player
   (YouTube/Vimeo embed). IDs live in `content/actions.ts` / `content/stories.ts`.
-- **Donate** (`DonateButton.tsx`) opens the Donorbox campaign in a branded modal;
-  wired to every Donate CTA (nav + home CTA band).
+- **Donate** (`DonateButton.tsx`) opens the Donorbox campaign
+  `brave-camp-2026-donations` in a branded, accessible modal (focus trap, Esc,
+  scroll lock, sandboxed iframe). Wired to the nav (desktop and mobile) and the
+  home CTA band.
+- **Register** (`RegisterButton.tsx`) links to the camp-management enrollment URL
+  when `registration.isOpen` is true (`content/braveCamp.ts`), otherwise shows a
+  localized "Registration Closed" modal.
+- **Contact** (`EmailButton.tsx`) opens a branded modal with the support email,
+  a copy button and a `mailto:` fallback.
+- **Mobile nav** (`MobileNav.tsx`, <1024px) — two floating capsules (logo +
+  hamburger, Donate + EN/ES) and a full-screen menu.
+- **Keyboard paging** (`ArrowKeyScroll.tsx`) — ↓/↑ advance one viewport through
+  the sticky-stack; ignored in fields and open dialogs.
 - **FAQ** (`FaqAccordion.tsx`) — For-Parents accordion; black bars expand to
   reveal each answer at body size.
+
+## Security headers
+`next.config.ts` sets a Content-Security-Policy, HSTS, `X-Frame-Options: DENY`,
+`X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` on every
+route. The CSP allow-lists Donorbox (script, connect, frame), Google Analytics /
+Tag Manager, and YouTube/Vimeo embeds. **Adding a new third-party script, frame or
+API origin requires updating the CSP there.**
+
+## Testing
+Playwright smoke tests (`tests/e2e/smoke.spec.ts`) cover: root → `/en` redirect and
+GA load in production, EN→ES switching, the `/stories` redirect, 2027 camp dates
+and open registration in both languages, the donate and contact modals, the
+branded 404, and the mobile menu at 390×844. Run `npm run test:e2e` (it builds
+first). Only a Desktop Chrome project is configured.
 
 ## Reference docs
 - `figma-dev-ready.md` — Figma → dev tokens, rename map, interactions.
 - `page-sections.md` — per-page section blueprint mapped to components.
+- `og-share-images.md` / `designer-share-image-review.md` — current social share
+  image per page and a review sheet for design.
+- `AGENTS.md` — this repo uses Next 16; read `node_modules/next/dist/docs/`
+  before changing framework-level code.
 
 ## Notes / TODO
-- **Desktop-first (1440px)** — a responsive (mobile/tablet) pass is pending,
-  including a mobile nav (the only piece that needs a design decision).
 - Spanish copy is a first-pass translation (`content/copy.ts`) — worth a native review.
-- Outstanding `// TODO`s: real Register/Donate/Partner/Contact destinations,
-  the packing-list link, BraveU/BraveWear/Action/Stories/Press pages, and a
-  styled `not-found`.
-- `public/` carries ~50MB of media (mostly the video loops); move to Vercel Blob
-  or a CDN before the repo grows.
+- Outstanding `// TODO`s (search `TODO`): the BraveU and BraveWear destinations and
+  pages, the Brave Camp Partners page, the packing-list link, and the unused
+  `nav.donate` placeholder in `content/site.ts` (the Donate button uses the
+  Donorbox modal instead).
+- `public/` carries ~60MB of media (mostly the video loops in `public/video/`);
+  move to Vercel Blob or a CDN before the repo grows.
+- Update `registration.isOpen` and the 2027 dates in `content/braveCamp.ts` and
+  `content/copy.ts` each camp season.
