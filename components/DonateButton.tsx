@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import Script from "next/script";
 import { useLocale } from "next-intl";
 import { BASE, VARIANTS, type ButtonVariant } from "./Button";
@@ -96,8 +97,15 @@ export function DonateButton({
               className="flex max-h-[90vh] w-full max-w-[430px] flex-col overflow-hidden rounded-card bg-cream"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between px-5 py-4">
-                <p className="text-[22px] font-bold tracking-[-0.66px]">{label}</p>
+              <div className="flex items-center gap-4 px-5 py-4">
+                <Image
+                  src="/images/tib-logo.svg"
+                  alt="Today, I'm Brave"
+                  width={82}
+                  height={48}
+                  className="h-10 w-auto"
+                />
+                <p className="ml-auto text-[22px] font-bold tracking-[-0.66px]">{label}</p>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
