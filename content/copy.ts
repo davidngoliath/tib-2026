@@ -9,6 +9,58 @@ import type { BenefitId } from "./benefits";
 import type { ActivityId } from "./activities";
 import type { FaqId } from "./faq";
 
+// BraveWear store. Passed as props to its client components, so strings only;
+// {placeholders} are filled in by the component.
+export type BraveWearCopy = {
+  tagline: string;
+  shopNow: string;
+  shopByCategory: string;
+  newArrivals: string;
+  impact: string;
+  home: string;
+  shopAll: string;
+  filter: string;
+  filterAll: string;
+  filterType: string;
+  filterColor: string;
+  sort: string;
+  sortFeatured: string;
+  sortPriceAsc: string;
+  sortPriceDesc: string;
+  sortName: string;
+  empty: string;
+  addToCart: string;
+  soldOut: string;
+  selectSize: string;
+  color: string;
+  size: string;
+  quantity: string;
+  decrease: string;
+  increase: string;
+  purchaseNote: string;
+  details: string;
+  shipping: string;
+  shippingBody: string;
+  related: string;
+  showImage: string;
+  cart: string;
+  yourCart: string;
+  cartEmpty: string;
+  closeCart: string;
+  remove: string;
+  subtotal: string;
+  cartNote: string;
+  checkout: string;
+  checkoutLoading: string;
+  checkoutUnavailable: string;
+  checkoutError: string;
+  soldOutInCart: string;
+  continueShopping: string;
+  // Display names for Shopify's English color and product type values.
+  colors: Record<string, string>;
+  types: Record<string, string>;
+};
+
 type Dict = {
   nav: {
     links: { label: string; href: string }[];
@@ -66,6 +118,7 @@ type Dict = {
     ready: { title: string; body: string; cta: string };
     contact: { title: string; body: string; cta: string };
   };
+  bravewear: BraveWearCopy;
   notFound: {
     eyebrow: string;
     title: string;
@@ -264,6 +317,55 @@ export const copy: Record<Locale, Dict> = {
         body: "Have questions about Brave Camp, registration, or what to expect? We're here to help and happy to connect with parents, campers, and partners.\n\nOur team will respond as soon as possible.",
         cta: "Contact Us",
       },
+    },
+    bravewear: {
+      tagline: "Bravery looks good on you. Shop apparel that fuels Brave Camp.",
+      shopNow: "Shop Now",
+      shopByCategory: "Shop by Category",
+      newArrivals: "New Arrivals",
+      impact: "Every BraveWear purchase helps power Brave Camp for underserved youth.",
+      home: "Home",
+      shopAll: "Shop All BraveWear",
+      filter: "Filter",
+      filterAll: "All",
+      filterType: "Category",
+      filterColor: "Color",
+      sort: "Sort",
+      sortFeatured: "Featured",
+      sortPriceAsc: "Price: Low to High",
+      sortPriceDesc: "Price: High to Low",
+      sortName: "Name",
+      empty: "New BraveWear is on its way. Check back soon.",
+      addToCart: "Add to Cart",
+      soldOut: "Sold Out",
+      selectSize: "Select a size",
+      color: "Color",
+      size: "Size",
+      quantity: "Quantity",
+      decrease: "Decrease quantity",
+      increase: "Increase quantity",
+      purchaseNote: "Every purchase helps fund Brave Camp scholarships for underserved youth.",
+      details: "Details & Care",
+      shipping: "Shipping",
+      shippingBody: "Shipping & taxes calculated at checkout.",
+      related: "You Might Also Like",
+      showImage: "Show image {n}",
+      cart: "Cart",
+      yourCart: "Your Cart",
+      cartEmpty: "Your cart is empty.",
+      closeCart: "Close cart",
+      remove: "Remove",
+      subtotal: "Subtotal",
+      cartNote: "Shipping & taxes calculated at checkout.",
+      checkout: "Checkout • Powered by Shopify",
+      checkoutLoading: "Redirecting to secure checkout…",
+      checkoutUnavailable: "Checkout isn't available yet. Please check back soon.",
+      checkoutError:
+        "We couldn't start checkout. An item may be low in stock. Please adjust your cart or try again.",
+      soldOutInCart: "Sold out. Remove this item to check out.",
+      continueShopping: "Continue Shopping",
+      colors: {},
+      types: {},
     },
     notFound: {
       eyebrow: "Oops",
@@ -481,6 +583,56 @@ export const copy: Record<Locale, Dict> = {
         body: "¿Tienes preguntas sobre Brave Camp, la inscripción o qué esperar? Estamos aquí para ayudar y nos encanta conectar con padres, campistas y socios.\n\nNuestro equipo responderá lo antes posible.",
         cta: "Contáctanos",
       },
+    },
+    bravewear: {
+      tagline: "La valentía te queda bien. Compra ropa que impulsa Brave Camp.",
+      shopNow: "Comprar Ahora",
+      shopByCategory: "Compra por Categoría",
+      newArrivals: "Novedades",
+      impact: "Cada compra de BraveWear ayuda a impulsar Brave Camp para jóvenes de comunidades desatendidas.",
+      home: "Inicio",
+      shopAll: "Todo BraveWear",
+      filter: "Filtrar",
+      filterAll: "Todo",
+      filterType: "Categoría",
+      filterColor: "Color",
+      sort: "Ordenar",
+      sortFeatured: "Destacados",
+      sortPriceAsc: "Precio: menor a mayor",
+      sortPriceDesc: "Precio: mayor a menor",
+      sortName: "Nombre",
+      empty: "Muy pronto habrá nuevos productos BraveWear. Vuelve a visitarnos.",
+      addToCart: "Agregar al Carrito",
+      soldOut: "Agotado",
+      selectSize: "Elige una talla",
+      color: "Color",
+      size: "Talla",
+      quantity: "Cantidad",
+      decrease: "Reducir cantidad",
+      increase: "Aumentar cantidad",
+      purchaseNote:
+        "Cada compra ayuda a financiar becas de Brave Camp para jóvenes de comunidades desatendidas.",
+      details: "Detalles y Cuidado",
+      shipping: "Envío",
+      shippingBody: "El envío y los impuestos se calculan al pagar.",
+      related: "También Te Puede Gustar",
+      showImage: "Mostrar imagen {n}",
+      cart: "Carrito",
+      yourCart: "Tu Carrito",
+      cartEmpty: "Tu carrito está vacío.",
+      closeCart: "Cerrar carrito",
+      remove: "Eliminar",
+      subtotal: "Subtotal",
+      cartNote: "El envío y los impuestos se calculan al pagar.",
+      checkout: "Pagar • Con tecnología de Shopify",
+      checkoutLoading: "Redirigiendo al pago seguro…",
+      checkoutUnavailable: "El pago aún no está disponible. Vuelve pronto.",
+      checkoutError:
+        "No pudimos iniciar el pago. Puede que quede poco inventario de un artículo. Ajusta tu carrito o inténtalo de nuevo.",
+      soldOutInCart: "Agotado. Elimina este artículo para pagar.",
+      continueShopping: "Seguir Comprando",
+      colors: { Black: "Negro", Tan: "Canela" },
+      types: { Tees: "Camisetas" },
     },
     notFound: {
       eyebrow: "Ups",

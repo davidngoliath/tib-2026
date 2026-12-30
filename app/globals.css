@@ -44,3 +44,18 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
+
+/* BraveWear cart drawer */
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+.animate-drawer-in {
+  animation: drawer-in 250ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-drawer-in {
+    animation: none;
+  }
+}

@@ -25,6 +25,12 @@ export default defineConfig({
   ],
   webServer: {
     command: `npm run build && npm run start -- --port ${PORT}`,
+    // Always test the store on sample products, even if .env.local has Shopify.
+    env: {
+      BRAVEWEAR_SAMPLE_STORE: "1",
+      SHOPIFY_STORE_DOMAIN: "",
+      SHOPIFY_STOREFRONT_ACCESS_TOKEN: "",
+    },
     url: baseURL,
     timeout: 180_000,
     reuseExistingServer: false,

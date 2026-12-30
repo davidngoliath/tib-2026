@@ -51,7 +51,7 @@ GA4 only loads when `NODE_ENV=production` and the measurement ID is set.
   - `/[locale]/brave-camp/about`
   - `/[locale]/brave-camp/for-parents`
   - `/[locale]/brave-mentors`
-- **Coming-soon stubs** (`ComingSoon` component): `/braveu`, `/bravewear`,
+- **Coming-soon stubs** (`ComingSoon` component): `/braveu`,
   `/brave-camp/partners`.
 - **Redirect:** `/[locale]/stories` permanently redirects to `/brave-mentors`.
 - **Not found:** branded 404 at `app/[locale]/not-found.tsx` plus
@@ -73,7 +73,8 @@ app/
     page.tsx          # Home — the scroll-stack
     our-mission/  action/  press/  brave-mentors/
     brave-camp/{about,for-parents,partners}/
-    braveu/  bravewear/   # coming-soon stubs
+    braveu/           # coming-soon stub
+    bravewear/        # store: landing, shop/, products/[slug]/
     stories/          # permanent redirect → brave-mentors
     not-found.tsx
   global-not-found.tsx
@@ -165,6 +166,27 @@ fade (`FaqFadeLayer.tsx`), a small scroll listener that fades the FAQ out as the
 - **FAQ** (`FaqAccordion.tsx`) — For-Parents accordion; black bars expand to
   reveal each answer at body size.
 
+## BraveWear store
+Headless Shopify: pages and cart live here, checkout is hosted by Shopify.
+
+| Env var | Value |
+|---|---|
+| `SHOPIFY_STORE_DOMAIN` | `today-im-brave-store.myshopify.com` |
+| `SHOPIFY_STOREFRONT_ACCESS_TOKEN` | **public** Storefront API token (Headless sales channel) |
+
+- **Without both vars** local dev and Vercel previews use the sample products in
+  `lib/shopify/sample.ts` (checkout disabled), and production shows "Coming Soon".
+  `BRAVEWEAR_SAMPLE_STORE=1` forces the sample store in a production build (e2e does).
+- **With both** the store goes live, is indexable and joins the sitemap. Product
+  changes appear within about 5 minutes.
+- **Colors:** each value of a product's `Color` option gets its own card and page. Give
+  each variant an image and put the color name in every image's alt text; that decides
+  which photos show for which color. Swatch fills are in `ProductForm.tsx`; Spanish color
+  and product type names are in `content/copy.ts` (`bravewear.colors` / `.types`).
+- **Cart** (`lib/cartStore.ts`): variant ids and quantities in localStorage. A server action
+  (`lib/shopify/actions.ts`) creates the Shopify cart at checkout.
+- `shopify/` holds the product import CSV and photos to upload; the site doesn't read it.
+
 ## Security headers
 `next.config.ts` sets a Content-Security-Policy, HSTS, `X-Frame-Options: DENY`,
 `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` on every
@@ -189,8 +211,8 @@ first). Only a Desktop Chrome project is configured.
 
 ## Notes / TODO
 - Spanish copy is a first-pass translation (`content/copy.ts`) — worth a native review.
-- Outstanding `// TODO`s (search `TODO`): the BraveU and BraveWear destinations and
-  pages, the Brave Camp Partners page, the packing-list link, and the unused
+- Outstanding `// TODO`s (search `TODO`): the BraveU page, the BraveWear newsletter band
+  (no email provider yet), the Brave Camp Partners page, the packing-list link, and the unused
   `nav.donate` placeholder in `content/site.ts` (the Donate button uses the
   Donorbox modal instead).
 - `public/` carries ~60MB of media (mostly the video loops in `public/video/`);

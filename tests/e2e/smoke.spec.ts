@@ -103,6 +103,53 @@ test.describe("launch smoke", () => {
   });
 });
 
+test.describe("BraveWear store (sample products)", () => {
+  test("adds a tee from the product page, edits the cart, and keeps it on reload", async ({ page }) => {
+    await page.goto("/en/bravewear");
+    await page.getByRole("link", { name: "Brave Tee – Black", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/bravewear\/products\/brave-tee-black$/);
+
+    // A size is required.
+    const add = page.getByRole("button", { name: /^Add to Cart —/ });
+    await add.click();
+    await expect(page.getByRole("alert").filter({ hasText: "Select a size" })).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    // The chosen size carries over when switching color.
+    await page.getByRole("button", { name: "L", exact: true }).click();
+    await page.getByRole("link", { name: "Tan", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Brave Tee – Tan" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "L", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await add.click();
+
+    const cart = page.getByRole("dialog", { name: "Your Cart" });
+    await expect(cart.getByText("Tan / L")).toBeVisible();
+    await cart.getByRole("button", { name: "Increase quantity" }).click();
+    await expect(cart.getByRole("heading", { name: "Your Cart (2)" })).toBeVisible();
+    await expect(cart.getByText("$56.00")).toHaveCount(2);
+
+    await cart.getByRole("button", { name: /^Checkout/ }).click();
+    await expect(cart.getByText("Checkout isn't available yet", { exact: false })).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(cart).toBeHidden();
+    await page.reload();
+    await page.getByRole("button", { name: "Cart (2)" }).click();
+    await cart.getByRole("button", { name: /^Remove/ }).click();
+    await expect(cart.getByText("Your cart is empty.")).toBeVisible();
+  });
+
+  test("asks for a size on product cards and filters by color in Spanish", async ({ page }) => {
+    await page.goto("/es/bravewear/shop");
+    await page.getByLabel("Filtrar").selectOption({ label: "Canela" });
+    await expect(page.getByRole("article")).toHaveCount(1);
+
+    await page.getByRole("button", { name: "Agregar al Carrito: Brave Tee – Canela" }).click();
+    await page.getByRole("button", { name: "M", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "Tu Carrito" }).getByText("Canela / M")).toBeVisible();
+  });
+});
+
 test.describe("mobile smoke", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
